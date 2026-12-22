@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@janus-iam/ui/globals.css";
+
+@source "../**/*.{ts,tsx}";
+@source "../../node_modules/@janus-iam/ui/dist/**/*.js";
+@source "../../node_modules/@janus-iam/ui/src/**/*.{ts,tsx}";
+
+/*
+  Login layout tokens that the Europe palette does not define.
+  Colors, radius, and Allo come from @janus-iam/ui/globals.css.
+  applyThemePreset still writes --keycloakify-shadcn-* at runtime; this
+  stylesheet does not read those variables, so Janus stays the source of truth.
+*/
+:root {
+    --warning: oklch(62% 0.14 70);
+    --side-panel: var(--primary);
+    --side-panel-foreground: var(--primary-foreground);
+}
+
+.dark {
+    --warning: oklch(78% 0.14 75);
+    --side-panel: var(--card);
+    --side-panel-foreground: var(--card-foreground);
+}
+
+@theme inline {
+    --color-warning: var(--warning);
+    --color-side-panel: var(--side-panel);
+    --color-side-panel-foreground: var(--side-panel-foreground);
+}
+
+@layer utilities {
+    .required {
+        @apply text-destructive;
+    }
+
+    /* Override browser autocomplete styling */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+        -webkit-text-fill-color: var(--foreground) !important;
+
+        /* Transition the background color so slowly it effectively never changes.
+           This preserves the transparent or semi-transparent background styles. */
+        transition: background-color 9999s ease-in-out 0s;
+    }
+}
+
+@layer base {
+    body {
+        /* applyThemePreset sets --keycloakify-shadcn-font from SHADCN_THEME_FONT
+           (default Geist). Force Allo after that preset runs. */
+        --theme-font: "Allo", system-ui, sans-serif;
+        @apply m-0 bg-background text-sm text-foreground;
+        font-family: var(--theme-font);
+    }
+    button:not(:disabled),
+    [role="button"]:not(:disabled) {
+        cursor: pointer;
+    }
+}
