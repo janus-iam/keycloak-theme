@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.keycloak/
+*.jar
+.DS_Store

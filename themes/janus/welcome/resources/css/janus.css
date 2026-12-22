@@ -1,0 +1,46 @@
+html,
+body,
+.pf-v5-c-login,
+.pf-v5-c-button,
+.pf-v5-c-form-control,
+.pf-v5-c-title {
+  font-family: var(--font-sans);
+}
+
+:root {
+  --pf-v5-global--FontFamily--text: var(--font-sans);
+  --pf-v5-global--FontFamily--heading: var(--font-sans);
+  --pf-v5-global--primary-color--100: var(--primary);
+  --pf-v5-global--link--Color: var(--primary);
+  --pf-v5-global--BackgroundColor--100: var(--background);
+  --pf-v5-global--Color--100: var(--foreground);
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--primary);
+  --pf-v5-c-button--m-primary--Color: var(--primary-foreground);
+}
+
+body[data-page-id="welcome"] {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.pf-v5-c-login__main {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  border-top: 4px solid var(--accent);
+}
+
+.kc-brand {
+  height: 48px;
+  width: 220px;
+}
+
+.pf-v5-c-button.pf-m-primary {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  border-radius: var(--radius-md);
+}
+
+.pf-v5-c-form-control {
+  border-radius: var(--radius-md);
+}

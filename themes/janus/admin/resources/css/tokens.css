@@ -1,0 +1,95 @@
+/* Europe tokens generated from @janus-iam/ui globals.css. Do not edit by hand. */
+
+:root {
+  --radius: 0.875rem;
+  /* Base — fond clair, texte bleu nuit */
+  --background: oklch(100% 0 0);
+  --foreground: oklch(23.3% 0.072 263.7);
+  /* Cartes et surfaces */
+  --card: oklch(100% 0 0);
+  --card-foreground: oklch(23.3% 0.072 263.7);
+  --popover: oklch(100% 0 0);
+  --popover-foreground: oklch(23.3% 0.072 263.7);
+  /* Primary — bleu UE (Reflex Blue) */
+  --primary: oklch(37.1% 0.173 262.1);
+  --primary-foreground: oklch(100% 0 0);
+  /* Secondary — gris-bleu très clair, discret */
+  --secondary: oklch(95.5% 0.011 269.5);
+  --secondary-foreground: oklch(37.1% 0.173 262.1);
+  /* Muted */
+  --muted: oklch(95.5% 0.011 269.5);
+  --muted-foreground: oklch(45.3% 0.058 265);
+  /* Accent — or des étoiles du drapeau */
+  --accent: oklch(86.5% 0.177 90.4);
+  --accent-foreground: oklch(23.3% 0.072 263.7);
+  /* États */
+  --destructive: oklch(55% 0.21 27);
+  --destructive-foreground: oklch(100% 0 0);
+  --success: oklch(60% 0.14 150);
+  --success-foreground: oklch(100% 0 0);
+  /* Bordures et entrées */
+  --border: oklch(90.5% 0.018 268);
+  --input: oklch(90.5% 0.018 268);
+  --ring: oklch(37.1% 0.173 262.1);
+  /* Charts — déclinaisons bleu/or pour recharts */
+  --chart-1: oklch(37.1% 0.173 262.1);
+  --chart-2: oklch(86.5% 0.177 90.4);
+  --chart-3: oklch(66.3% 0.139 266.1);
+  --chart-4: oklch(65.2% 0.132 81.6);
+  --chart-5: oklch(45.3% 0.058 265);
+  /* Sidebar */
+  --sidebar: oklch(97.3% 0.008 268);
+  --sidebar-foreground: oklch(23.3% 0.072 263.7);
+  --sidebar-primary: oklch(37.1% 0.173 262.1);
+  --sidebar-primary-foreground: oklch(100% 0 0);
+  --sidebar-accent: oklch(95.5% 0.011 269.5);
+  --sidebar-accent-foreground: oklch(37.1% 0.173 262.1);
+  --sidebar-border: oklch(90.5% 0.018 268);
+  --sidebar-ring: oklch(37.1% 0.173 262.1);
+  --font-sans: "Allo", system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+html.pf-v5-theme-dark,
+.pf-v5-theme-dark {
+  /* Base — bleu nuit profond */
+  --background: oklch(16.1% 0.041 267.2);
+  --foreground: oklch(95.5% 0.011 269.5);
+  --card: oklch(19.5% 0.061 268.9);
+  --card-foreground: oklch(95.5% 0.011 269.5);
+  --popover: oklch(19.5% 0.061 268.9);
+  --popover-foreground: oklch(95.5% 0.011 269.5);
+  /* Primary — bleu UE éclairci pour le contraste sur fond sombre */
+  --primary: oklch(66.3% 0.139 266.1);
+  --primary-foreground: oklch(16.1% 0.041 267.2);
+  --secondary: oklch(26% 0.06 267);
+  --secondary-foreground: oklch(95.5% 0.011 269.5);
+  --muted: oklch(26% 0.06 267);
+  --muted-foreground: oklch(70% 0.045 266);
+  /* Accent — or des étoiles */
+  --accent: oklch(86.5% 0.177 90.4);
+  --accent-foreground: oklch(16.1% 0.041 267.2);
+  --destructive: oklch(55% 0.21 27);
+  --destructive-foreground: oklch(100% 0 0);
+  --success: oklch(65% 0.16 150);
+  --success-foreground: oklch(16.1% 0.041 267.2);
+  --border: oklch(30% 0.055 267);
+  --input: oklch(30% 0.055 267);
+  --ring: oklch(66.3% 0.139 266.1);
+  --chart-1: oklch(66.3% 0.139 266.1);
+  --chart-2: oklch(86.5% 0.177 90.4);
+  --chart-3: oklch(45.3% 0.058 265);
+  --chart-4: oklch(65.2% 0.132 81.6);
+  --chart-5: oklch(95.5% 0.011 269.5);
+  --sidebar: oklch(19.5% 0.061 268.9);
+  --sidebar-foreground: oklch(95.5% 0.011 269.5);
+  --sidebar-primary: oklch(66.3% 0.139 266.1);
+  --sidebar-primary-foreground: oklch(16.1% 0.041 267.2);
+  --sidebar-accent: oklch(26% 0.06 267);
+  --sidebar-accent-foreground: oklch(95.5% 0.011 269.5);
+  --sidebar-border: oklch(30% 0.055 267);
+  --sidebar-ring: oklch(66.3% 0.139 266.1);
+}
