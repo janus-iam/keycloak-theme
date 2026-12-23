@@ -1,4 +1,4 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 /**
  * Copy Allo webfonts into the Keycloak theme and write Europe tokens
  * from @janus-iam/ui/globals.css.
@@ -106,7 +106,7 @@ ${dark
 }
 
 if (!existsSync(alloRoot) || !existsSync(uiCssPath)) {
-  console.error("Install dependencies first: npm install");
+  console.error("Install dependencies first: bun install");
   process.exit(1);
 }
 

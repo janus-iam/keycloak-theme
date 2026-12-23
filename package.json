@@ -3,9 +3,10 @@
   "private": true,
   "description": "Janus Keycloak theme using the Allo typeface and Europe colors from @janus-iam/ui",
   "type": "module",
+  "packageManager": "bun@1.5.0",
   "scripts": {
-    "postinstall": "node scripts/sync-theme-assets.mjs",
-    "sync": "node scripts/sync-theme-assets.mjs",
+    "postinstall": "bun scripts/sync-theme-assets.mjs",
+    "sync": "bun scripts/sync-theme-assets.mjs",
     "package": "bash scripts/package-theme.sh",
     "dev": "bash scripts/dev.sh"
   },

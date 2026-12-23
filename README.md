@@ -10,15 +10,15 @@ The theme name is `janus`.
 ## Setup
 
 ```bash
-npm install
+bun install
 ```
 
-`npm install` copies the Allo webfonts into the theme and writes the Europe tokens from `@janus-iam/ui`.
+`bun install` copies the Allo webfonts into the theme and writes the Europe tokens from `@janus-iam/ui`.
 
 ## Run locally
 
 ```bash
-npm run dev
+bun run dev
 ```
 
 This downloads Keycloak 26.8.4 if needed, copies `themes/janus` into the server, imports the `janus` realm, and starts the server in development mode with theme caching disabled.
@@ -41,7 +41,7 @@ cp -R themes/janus "$KEYCLOAK_HOME/themes/janus"
 Or package it as a JAR and drop the archive in `providers/`:
 
 ```bash
-npm run package
+bun run package
 cp dist/janus-theme.jar "$KEYCLOAK_HOME/providers/"
 ```
 
