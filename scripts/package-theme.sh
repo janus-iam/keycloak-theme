@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+bun "$ROOT/scripts/sync-theme-assets.mjs"
 DIST="$ROOT/dist"
 STAGE="$DIST/janus-theme"
 JAR="$DIST/janus-theme.jar"

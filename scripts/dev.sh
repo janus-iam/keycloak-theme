@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+bun "$ROOT/scripts/sync-theme-assets.mjs"
 KC_VERSION="${KC_VERSION:-26.8.4}"
 KC_HOME="${KEYCLOAK_HOME:-$ROOT/.keycloak/keycloak-$KC_VERSION}"
 
