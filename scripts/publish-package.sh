@@ -24,6 +24,27 @@ if [[ -z "$TOKEN" ]]; then
   exit 1
 fi
 
+OWNER="${REPOSITORY%%/*}"
+PACKAGE_NAME="${GROUP_ID}.${ARTIFACT_ID}"
+VERSIONS_JSON="$(mktemp)"
+HTTP_CODE="$(
+  curl -sS -o "$VERSIONS_JSON" -w "%{http_code}" \
+    -H "Authorization: Bearer ${TOKEN}" \
+    -H "Accept: application/vnd.github+json" \
+    "https://api.github.com/orgs/${OWNER}/packages/maven/${PACKAGE_NAME}/versions"
+)"
+
+if [[ "$HTTP_CODE" == "200" ]] && bun -e '
+  const versions = JSON.parse(await Bun.file(process.argv[1]).text());
+  const version = process.argv[2];
+  process.exit(Array.isArray(versions) && versions.some((entry) => entry.name === version) ? 0 : 1);
+' "$VERSIONS_JSON" "$VERSION"; then
+  rm -f "$VERSIONS_JSON"
+  echo "${GROUP_ID}:${ARTIFACT_ID}:${VERSION} is already published to GitHub Packages"
+  exit 0
+fi
+rm -f "$VERSIONS_JSON"
+
 SETTINGS="$(mktemp)"
 trap 'rm -f "$SETTINGS"' EXIT
 

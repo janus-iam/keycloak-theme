@@ -39,7 +39,15 @@ bun install
 cp -R themes/janus "$KEYCLOAK_HOME/themes/janus"
 ```
 
-Or package it as a JAR and drop the archive in `providers/`:
+Or download the published JAR and drop it in `providers/`. GitHub Release assets on this public repository can be downloaded without a token:
+
+```bash
+curl -L -o janus-theme-0.1.0.jar \
+  https://github.com/janus-iam/keycloak-theme/releases/download/v0.1.0/janus-theme-0.1.0.jar
+cp janus-theme-0.1.0.jar "$KEYCLOAK_HOME/providers/"
+```
+
+To build the JAR locally:
 
 ```bash
 bun run package
@@ -48,7 +56,7 @@ cp dist/janus-theme-<version>.jar "$KEYCLOAK_HOME/providers/"
 
 The JAR name uses the `version` field in `package.json`. It contains `META-INF/keycloak-themes.json` and `theme/janus`, as described in the Keycloak theme guide.
 
-GitHub Actions builds that JAR on pull requests and on `main`. A push to `main`, or a manual run, publishes it to GitHub Packages as the Maven package `iam.janus:keycloak-theme`, using the `version` in `package.json`.
+GitHub Actions builds that JAR on pull requests and on `main`. A push to `main`, or a manual run, publishes `janus-theme-<version>.jar` as a GitHub Release tagged `v<version>`, and also publishes the Maven package `iam.janus:keycloak-theme` to GitHub Packages. Both use the `version` in `package.json`.
 
 ```xml
 <dependency>
@@ -58,7 +66,7 @@ GitHub Actions builds that JAR on pull requests and on `main`. A push to `main`,
 </dependency>
 ```
 
-The package registry is `https://maven.pkg.github.com/janus-iam/keycloak-theme`.
+Public downloads use the GitHub Release JAR. The Maven registry is `https://maven.pkg.github.com/janus-iam/keycloak-theme`.
 
 ## Layout
 

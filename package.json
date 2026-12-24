@@ -9,6 +9,7 @@
     "postinstall": "bun scripts/sync-theme-assets.mjs",
     "sync": "bun scripts/sync-theme-assets.mjs",
     "package": "bash scripts/package-theme.sh",
+    "release": "bash scripts/publish-release.sh",
     "dev": "bash scripts/dev.sh"
   },
   "dependencies": {
