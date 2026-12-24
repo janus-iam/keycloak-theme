@@ -48,7 +48,17 @@ cp dist/janus-theme-<version>.jar "$KEYCLOAK_HOME/providers/"
 
 The JAR name uses the `version` field in `package.json`. It contains `META-INF/keycloak-themes.json` and `theme/janus`, as described in the Keycloak theme guide.
 
-GitHub Actions builds that JAR on pull requests and on `main`, then publishes it as the workflow artifact `janus-theme-<version>`.
+GitHub Actions builds that JAR on pull requests and on `main`. A push to `main`, or a manual run, publishes it to GitHub Packages as the Maven package `iam.janus:keycloak-theme`, using the `version` in `package.json`.
+
+```xml
+<dependency>
+  <groupId>iam.janus</groupId>
+  <artifactId>keycloak-theme</artifactId>
+  <version>0.1.0</version>
+</dependency>
+```
+
+The package registry is `https://maven.pkg.github.com/janus-iam/keycloak-theme`.
 
 ## Layout
 

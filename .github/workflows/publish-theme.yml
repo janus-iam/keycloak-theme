@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 jobs:
   publish:
@@ -37,11 +38,8 @@ jobs:
       - name: Build the theme JAR
         run: bun run package
 
-      - name: Publish the versioned JAR
-        uses: actions/upload-artifact@v7
-        with:
-          name: janus-theme-${{ steps.meta.outputs.version }}
-          path: dist/janus-theme-${{ steps.meta.outputs.version }}.jar
-          if-no-files-found: error
-          archive: false
-          retention-days: 90
+      - name: Publish the JAR to GitHub Packages
+        if: github.event_name != 'pull_request'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash scripts/publish-package.sh
