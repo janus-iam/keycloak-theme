@@ -1,7 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Copy Allo webfonts into the Keycloak theme and write Europe tokens
- * from @janus-iam/ui/globals.css.
+ * Copy Allo webfonts, shared SVGs, and Europe tokens into the Keycloak theme.
  */
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -10,6 +9,20 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const alloRoot = join(root, "node_modules", "allo-font");
 const uiCssPath = join(root, "node_modules", "@janus-iam", "ui", "src", "styles", "globals.css");
+const svgRoot = join(root, "assets", "svg");
+
+const SVG_COPIES = [
+  ["favicon.svg", "themes/janus/login/resources/img/favicon.svg"],
+  ["favicon.svg", "themes/janus/welcome/resources/img/favicon.svg"],
+  ["favicon.svg", "themes/janus/account/resources/img/favicon.svg"],
+  ["favicon.svg", "themes/janus/admin/resources/img/favicon.svg"],
+  ["logo.svg", "themes/janus/login/resources/img/logo.svg"],
+  ["logo-dark.svg", "themes/janus/login/resources/img/logo-dark.svg"],
+  ["logo.svg", "themes/janus/account/resources/img/logo.svg"],
+  ["logo-dark.svg", "themes/janus/account/resources/img/logo-dark.svg"],
+  ["logo-wordmark.svg", "themes/janus/welcome/resources/logo.svg"],
+  ["background.svg", "themes/janus/welcome/resources/background.svg"],
+];
 
 const FONT_FILES = [
   "AlloVariable.woff2",
@@ -110,6 +123,14 @@ if (!existsSync(alloRoot) || !existsSync(uiCssPath)) {
   process.exit(1);
 }
 
+for (const [source] of SVG_COPIES) {
+  const sourcePath = join(svgRoot, source);
+  if (!existsSync(sourcePath)) {
+    console.error(`Missing SVG source: assets/svg/${source}`);
+    process.exit(1);
+  }
+}
+
 const uiCss = readFileSync(uiCssPath, "utf8");
 const tokens = tokensCss(uiCss);
 const faces = alloFaceCss();
@@ -130,4 +151,10 @@ for (const type of THEME_TYPES_WITH_FONTS) {
   writeFileSync(join(cssDir, "tokens.css"), tokens);
 }
 
-console.log("Synced Allo fonts and @janus-iam/ui Europe tokens into themes/janus");
+for (const [source, destination] of SVG_COPIES) {
+  const destinationPath = join(root, destination);
+  ensureDir(dirname(destinationPath));
+  copyFileSync(join(svgRoot, source), destinationPath);
+}
+
+console.log("Synced Allo fonts, SVGs, and @janus-iam/ui Europe tokens into themes/janus");
