@@ -1,4 +1,4 @@
-function applyThemeChrome() {
+function applyPageTitle() {
   const heading = document.getElementById("kc-page-title");
   const header = document.getElementById("kc-header-wrapper");
 
@@ -14,7 +14,7 @@ function applyThemeChrome() {
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", applyThemeChrome);
+  document.addEventListener("DOMContentLoaded", applyPageTitle);
 } else {
-  applyThemeChrome();
+  applyPageTitle();
 }
