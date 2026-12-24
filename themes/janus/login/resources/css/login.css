@@ -140,7 +140,6 @@ html.pf-v5-theme-dark #kc-header-wrapper::before {
   border-radius: var(--radius-xl);
   box-shadow: 0 18px 50px color-mix(in oklch, var(--foreground) 10%, transparent);
   overflow: hidden;
-  padding-bottom: 0.35rem;
 }
 
 .pf-v5-c-login__main-header {
@@ -224,16 +223,6 @@ a {
 .kc-login-divider::before,
 .kc-login-divider::after {
   border-bottom-color: var(--border);
-}
-
-.janus-login-footer {
-  margin-top: 0.25rem;
-  padding: 0.85rem 1rem 1.15rem;
-  text-align: center;
-  color: var(--muted-foreground);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
 }
 
 #kc-info,
