@@ -1,5 +1,6 @@
 {
   "name": "@janus-iam/keycloak-theme",
+  "version": "0.1.0",
   "private": true,
   "description": "Janus Keycloak theme using the Allo typeface and Europe colors from @janus-iam/ui",
   "type": "module",

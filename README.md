@@ -43,10 +43,12 @@ Or package it as a JAR and drop the archive in `providers/`:
 
 ```bash
 bun run package
-cp dist/janus-theme.jar "$KEYCLOAK_HOME/providers/"
+cp dist/janus-theme-<version>.jar "$KEYCLOAK_HOME/providers/"
 ```
 
-The JAR contains `META-INF/keycloak-themes.json` and `theme/janus`, as described in the Keycloak theme guide.
+The JAR name uses the `version` field in `package.json`. It contains `META-INF/keycloak-themes.json` and `theme/janus`, as described in the Keycloak theme guide.
+
+GitHub Actions builds that JAR on pull requests and on `main`, then publishes it as the workflow artifact `janus-theme-<version>`.
 
 ## Layout
 
