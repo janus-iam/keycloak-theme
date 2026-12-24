@@ -1,0 +1,14 @@
+{
+  "realm": "janus",
+  "enabled": true,
+  "displayName": "Janus",
+  "displayNameHtml": "Janus",
+  "loginTheme": "janus",
+  "accountTheme": "janus",
+  "emailTheme": "janus",
+  "registrationAllowed": true,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false
+}

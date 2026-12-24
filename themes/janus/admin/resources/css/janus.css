@@ -1,0 +1,21 @@
+html,
+body,
+#app,
+.pf-v5-c-page,
+.pf-v5-c-button,
+.pf-v5-c-form-control {
+  font-family: var(--font-sans);
+}
+
+:root {
+  --pf-v5-global--FontFamily--text: var(--font-sans);
+  --pf-v5-global--FontFamily--heading: var(--font-sans);
+  --pf-v5-global--primary-color--100: var(--primary);
+  --pf-v5-global--active-color--100: var(--primary);
+  --pf-v5-global--link--Color: var(--primary);
+  --pf-v5-c-button--m-primary--BackgroundColor: var(--primary);
+}
+
+html.pf-v5-theme-dark {
+  --pf-v5-global--primary-color--100: var(--primary);
+}
