@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  packages: write
 
 jobs:
   publish:
@@ -37,12 +36,6 @@ jobs:
 
       - name: Build the theme JAR
         run: bun run package
-
-      - name: Publish the JAR to GitHub Packages
-        if: github.event_name != 'pull_request'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash scripts/publish-package.sh
 
       - name: Publish the JAR as a GitHub Release
         if: github.event_name != 'pull_request'
