@@ -46,6 +46,19 @@ jobs:
 
       - name: Publish the JAR as a GitHub Release
         if: github.event_name != 'pull_request'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: bash scripts/publish-release.sh
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v${{ steps.meta.outputs.version }}
+          name: v${{ steps.meta.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          fail_on_unmatched_files: true
+          overwrite_files: false
+          files: dist/janus-theme-${{ steps.meta.outputs.version }}.jar
+          body: |
+            Janus Keycloak theme JAR for version ${{ steps.meta.outputs.version }}.
+
+            ```bash
+            curl -L -o janus-theme-${{ steps.meta.outputs.version }}.jar \
+              https://github.com/${{ github.repository }}/releases/download/v${{ steps.meta.outputs.version }}/janus-theme-${{ steps.meta.outputs.version }}.jar
+            cp janus-theme-${{ steps.meta.outputs.version }}.jar "$KEYCLOAK_HOME/providers/"
+            ```
