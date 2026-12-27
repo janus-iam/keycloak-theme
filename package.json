@@ -12,7 +12,7 @@
     "dev": "bash scripts/dev.sh"
   },
   "dependencies": {
-    "@janus-iam/ui": "0.1.1",
+    "@janus-iam/ui": "0.2.1",
     "allo-font": "^1.2.5"
   }
 }
